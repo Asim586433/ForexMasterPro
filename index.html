@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForexMaster Pro - Advanced Trading Indicators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f1f5f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .language-selector {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .language-selector select {
+            background: transparent;
+            color: white;
+            border: 1px solid #4b5563;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        
+        .language-selector option {
+            background: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+            margin-right: 15px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(245, 158, 11, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #1e40af, #2563eb);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* Indicators Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .indicator-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .indicator-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .indicator-img {
+            height: 180px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .indicator-content {
+            padding: 20px;
+        }
+        
+        .indicator-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .indicator-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .indicator-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .indicator-price {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .premium-badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .free-badge {
+            background: var(--success);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Video Library */
+        .video-library {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .video-card {
+            background: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-thumb {
+            height: 180px;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            position: relative;
+        }
+        
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover .video-play-btn {
+            background: rgba(0, 0, 0, 0.9);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-content {
+            padding: 20px;
+        }
+        
+        .video-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .video-content p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        /* Market Data Section */
+        .market-data {
+            padding: 60px 0;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .market-tickers {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 15px 0;
+            margin-bottom: 40px;
+        }
+        
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 200px;
+        }
+        
+        .ticker-icon {
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        
+        .ticker-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .ticker-price {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .ticker-change.positive {
+            color: var(--success);
+        }
+        
+        .ticker-change.negative {
+            color: #ef4444;
+        }
+        
+        .market-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .widget {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .widget h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .widget h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        /* Technical Analysis Widget */
+        .technical-analysis {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .analysis-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .analysis-item:last-child {
+            border-bottom: none;
+        }
+        
+        .analysis-pair {
+            font-weight: 600;
+        }
+        
+        .analysis-signal {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .signal-buy {
+            background: var(--success);
+            color: white;
+        }
+        
+        .signal-sell {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .signal-neutral {
+            background: #64748b;
+            color: white;
+        }
+        
+        /* Crypto News Section */
+        .crypto-news {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .news-card {
+            background: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .news-content p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        /* Trading Signals Section */
+        .trading-signals {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .signals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .signal-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .signal-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .signal-header {
+            padding: 15px 20px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .signal-content {
+            padding: 20px;
+        }
+        
+        .signal-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .signal-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .signal-strength {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .strength-high {
+            background: var(--success);
+            color: white;
+        }
+        
+        .strength-medium {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .strength-low {
+            background: #64748b;
+            color: white;
+        }
+        
+        /* Page Content */
+        .page-content {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .indicators-grid,
+            .videos-grid,
+            .news-grid,
+            .signals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .market-tickers {
+                flex-direction: column;
+            }
+        }
+        
+        /* Page specific styles */
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+        
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 16px;
+            color: #64748b;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        /* Chat widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 99;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--secondary);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+        }
+        
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-modal-content {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .video-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .video-modal-body {
+            padding: 0;
+        }
+        
+        .video-modal-body iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        /* API status */
+        .api-status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .api-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .api-error {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Loading spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* News List */
+        .news-list {
+            list-style: none;
+        }
+        
+        .news-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .news-list a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .news-list a:hover {
+            color: var(--accent);
+        }
+        
+        /* TradingView Widget */
+        .tradingview-widget-container {
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Signal Actions */
+        .signal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .signal-actions .btn {
+            flex: 1;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        /* Error message */
+        .error-message {
+            color: #ef4444;
+            text-align: center;
+            padding: 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    ForexMaster Pro
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#indicators">Indicators</a></li>
+                        <li><a href="#video-library">Video Library</a></li>
+                        <li><a href="#market-data">Market Data</a></li>
+                        <li><a href="#crypto-news">Crypto News</a></li>
+                        <li><a href="#trading-signals">Trading Signals</a></li>
+                        <li><a href="#broker-promotions">Broker Promotions</a></li>
+                        <li><a href="#copy-trading">Copy Trading</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="language-selector">
+                    <select>
+                        <option value="en">EN</option>
+                        <option value="ar">AR</option>
+                        <option value="es">ES</option>
+                        <option value="ru">RU</option>
+                    </select>
+                </div>
+                
+                <div class="auth-buttons">
+                    <a href="#login" class="btn btn-outline">Login</a>
+                    <a href="#signup" class="btn btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h1>Advanced Forex & Crypto Trading Indicators</h1>
+                <p>Professional trading tools and indicators to maximize your profits in Forex and Cryptocurrency markets</p>
+                <div class="hero-buttons">
+                    <a href="#signup" class="btn btn-primary">Get Started</a>
+                    <a href="#indicators" class="btn btn-outline">Explore Indicators</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicators Section -->
+        <section id="indicators" class="indicators">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Premium Trading Indicators</h2>
+                    <p>Access our collection of free and premium indicators designed for various trading instruments</p>
+                </div>
+                
+                <div class="categories">
+                    <button class="category-btn active" data-category="all">All Indicators</button>
+                    <button class="category-btn" data-category="forex">Forex</button>
+                    <button class="category-btn" data-category="crypto">Cryptocurrency</button>
+                    <button class="category-btn" data-category="free">Free</button>
+                    <button class="category-btn" data-category="premium">Premium</button>
+                </div>
+                
+                <div class="indicators-grid">
+                    <!-- Indicators will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Library -->
+        <section id="video-library" class="video-library">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Educational Video Library</h2>
+                    <p>Learn how to use our indicators effectively with comprehensive video tutorials</p>
+                </div>
+                
+                <div class="videos-grid">
+                    <!-- Videos will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Data Section -->
+        <section id="market-data" class="market-data">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Live Market Data</h2>
+                    <p>Real-time market information to help you make informed trading decisions</p>
+                </div>
+                
+                <div id="market-tickers" class="market-tickers">
+                    <div class="loader"></div>
+                </div>
+                
+                <div class="market-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-calendar-alt"></i> Economic Calendar</h3>
+                        <div id="economic-calendar">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="widget">
+                        <h3><i class="fas fa-chart-bar"></i> Technical Analysis</h3>
+                        <div id="technical-analysis" class="technical-analysis">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="widget">
+                        <h3><i class="fas fa-newspaper"></i> Market News</h3>
+                        <div id="market-news">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crypto News Section -->
+        <section id="crypto-news" class="crypto-news">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Latest Cryptocurrency News</h2>
+                    <p>Stay updated with the latest news from the cryptocurrency world</p>
+                </div>
+                
+                <div class="news-tabs">
+                    <button class="category-btn active" data-source="cryptodaily">CryptoDaily</button>
+                    <button class="category-btn" data-source="coindesk">CoinDesk</button>
+                </div>
+                
+                <div id="crypto-news-container" class="news-grid">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trading Signals Section -->
+        <section id="trading-signals" class="trading-signals">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Trading Signals</h2>
+                    <p>Professional trading signals for Forex and Cryptocurrency markets</p>
+                </div>
+                
+                <div id="signals-container" class="signals-grid">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Additional Pages -->
+    
+    <!-- Broker Promotions Page -->
+    <section id="broker-promotions" class="page-content" style="display: none;">
+        <div class="container">
+            <div class="page-header">
+                <h1>Broker Promotions</h1>
+                <p>Exclusive offers and promotions from our trusted broker partners</p>
+            </div>
+            
+            <div class="pricing-plans">
+                <div class="pricing-card">
+                    <h3>Starter Account</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> $100 Welcome Bonus</li>
+                        <li><i class="fas fa-check"></i> Access to Free Indicators</li>
+                        <li><i class="fas fa-check"></i> Basic Support</li>
+                        <li><i class="fas fa-times" style="color: var(--danger);"></i> Premium Indicators</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-primary">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Professional Account</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> $500 Welcome Bonus</li>
+                        <li><i class="fas fa-check"></i> All Premium Indicators</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Trading Signals</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-primary">Get Started</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>VIP Account</h3>
+                    <div class="price">$299<span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> $1000 Welcome Bonus</li>
+                        <li><i class="fas fa-check"></i> All Premium Indicators</li>
+                        <li><i class="fas fa-check"></i> 24/7 Personal Support</li>
+                        <li><i class="fas fa-check"></i> Exclusive Trading Strategies</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Copy Trading Page -->
+    <section id="copy-trading" class="page-content" style="display: none;">
+        <div class="container">
+            <div class="page-header">
+                <h1>Copy Trading</h1>
+                <p>Automatically copy trades from our expert traders</p>
+            </div>
+            
+            <div class="indicators-grid">
+                <div class="indicator-card">
+                    <div class="indicator-img">Expert Trader #1</div>
+                    <div class="indicator-content">
+                        <h3>John ForexMaster</h3>
+                        <p>Specialized in EUR/USD and GBP/USD pairs with consistent monthly returns.</p>
+                        <div class="indicator-meta">
+                            <span class="indicator-price">+32% ROI</span>
+                            <span class="premium-badge">PRO</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="indicator-card">
+                    <div class="indicator-img">Expert Trader #2</div>
+                    <div class="indicator-content">
+                        <h3>Crypto Sarah</h3>
+                        <p>Focuses on Bitcoin and Ethereum with high-risk, high-reward strategies.</p>
+                        <div class="indicator-meta">
+                            <span class="indicator-price">+68% ROI</span>
+                            <span class="premium-badge">PRO</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="indicator-card">
+                    <div class="indicator-img">Expert Trader #3</div>
+                    <div class="indicator-content">
+                        <h3>Safe Investments Mike</h3>
+                        <p>Low-risk strategy focusing on long-term growth and capital preservation.</p>
+                        <div class="indicator-meta">
+                            <span class="indicator-price">+18% ROI</span>
+                            <span class="free-badge">LOW RISK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <h2>How Copy Trading Works</h2>
+                <p>Connect your trading account, choose an expert trader, and automatically copy their trades</p>
+                
+                <div class="video-card" style="max-width: 600px; margin: 30px auto;">
+                    <div class="video-thumb"><i class="fas fa-play-circle"></i></div>
+                    <div class="video-content">
+                        <h3>Copy Trading Tutorial</h3>
+                        <p>Learn how to set up and benefit from our copy trading system.</p>
+                    </div>
+                </div>
+                
+                <a href="#signup" class="btn btn-primary">Start Copy Trading Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Page -->
+    <section id="support" class="page-content" style="display: none;">
+        <div class="container">
+            <div class="page-header">
+                <h1>Support Center</h1>
+                <p>We're here to help you with any questions or issues</p>
+            </div>
+            
+            <div class="market-widgets">
+                <div class="widget">
+                    <h3><i class="fas fa-question-circle"></i> FAQ</h3>
+                    <p>Find answers to frequently asked questions about our indicators and services.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">View FAQ</a>
+                </div>
+                
+                <div class="widget">
+                    <h3><i class="fas fa-book"></i> Documentation</h3>
+                    <p>Comprehensive guides and documentation for all our products.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">View Documentation</a>
+                </div>
+                
+                <div class="widget">
+                    <h3><i class="fas fa-ticket-alt"></i> Submit a Ticket</h3>
+                    <p>Can't find what you're looking for? Submit a support ticket.</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: 15px;">Submit Ticket</a>
+                </div>
+            </div>
+            
+            <div style="background: var(--light); padding: 30px; border-radius: 12px; margin-top: 40px;">
+                <h2 style="text-align: center; margin-bottom: 20px;">Contact Our Support Team</h2>
+                <form id="support-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="What is this regarding?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Your Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    <a href="#" style="color: var(--primary);">Forgot your password?</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Already have an account? <a href="#login" style="color: var(--primary);">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="video-modal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h3 id="video-modal-title">Video Tutorial</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="video-modal-body">
+                <iframe id="video-player" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ForexMaster Pro</h3>
+                    <p>Advanced trading indicators and tools for Forex and Cryptocurrency traders.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#indicators">Indicators</a></li>
+                        <li><a href="#video-library">Video Library</a></li>
+                        <li><a href="#market-data">Market Data</a></li>
+                        <li><a href="#crypto-news">Crypto News</a></li>
+                        <li><a href="#trading-signals">Trading Signals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#support">FAQ</a></li>
+                        <li><a href="#support">Contact Us</a></li>
+                        <li><a href="#support">Live Chat</a></li>
+                        <li><a href="#support">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 ForexMaster Pro. All rights reserved. This site is not intended for use in jurisdictions where trading is restricted.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script>
+        // API Keys
+        const RAPIDAPI_KEY = 'da36c7f5d3msh93a5ba9029b18ddp188065jsn8f952be8cedf';
+        
+        // Indicator data
+        const indicators = [
+            {
+                id: 1,
+                name: "Solana Momentum Pro",
+                description: "Advanced momentum indicator specifically designed for Solana trading pairs.",
+                category: ["crypto", "premium"],
+                type: "premium",
+                imageText: "Solana Momentum Indicator"
+            },
+            {
+                id: 2,
+                name: "Bitcoin Trend Pro",
+                description: "Identify and follow Bitcoin trends with this advanced trend analysis tool.",
+                category: ["crypto", "free"],
+                type: "free",
+                imageText: "BTC Trend Analyzer"
+            },
+            {
+                id: 3,
+                name: "EUR/USD Master",
+                description: "Professional indicator for EUR/USD pair with high accuracy signals.",
+                category: ["forex", "premium"],
+                type: "premium",
+                imageText: "EUR/USD Signal"
+            },
+            {
+                id: 4,
+                name: "Gold Scalper",
+                description: "Perfect for scalping gold (XAU/USD) with high-frequency signals.",
+                category: ["forex", "premium"],
+                type: "premium",
+                imageText: "Gold Scalper"
+            },
+            {
+                id: 5,
+                name: "ETH Breakout",
+                description: "Detect Ethereum breakout patterns before they happen.",
+                category: ["crypto", "free"],
+                type: "free",
+                imageText: "ETH Breakout"
+            },
+            {
+                id: 6,
+                name: "Volume Profile Pro",
+                description: "Advanced volume analysis for all trading instruments.",
+                category: ["forex", "crypto", "premium"],
+                type: "premium",
+                imageText: "Volume Profile"
+            }
+        ];
+
+        // Video data
+        const videos = [
+            {
+                id: 1,
+                title: "How to Install Trading Indicators",
+                description: "Step-by-step guide to installing our trading indicators on popular platforms like MT4, MT5, and TradingView.",
+                duration: "12:35",
+                category: "tutorial",
+                videoId: "dQw4w9WgXcQ" // Example YouTube ID
+            },
+            {
+                id: 2,
+                title: "Advanced Solana Trading Strategy",
+                description: "Maximize your profits with our specialized Solana trading approach using the Momentum Pro indicator.",
+                duration: "18:42",
+                category: "strategy",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 3,
+                title: "Risk Management Basics for Traders",
+                description: "Learn how to protect your capital with proper risk management techniques and position sizing.",
+                duration: "22:15",
+                category: "education",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 4,
+                title: "Bitcoin Trend Analysis Masterclass",
+                description: "Deep dive into Bitcoin trend analysis using our advanced indicators and tools.",
+                duration: "28:50",
+                category: "analysis",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 5,
+                title: "Forex Scalping Techniques",
+                description: "Learn professional scalping techniques for Forex pairs with high accuracy.",
+                duration: "15:20",
+                category: "strategy",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 6,
+                title: "Understanding Market Structure",
+                description: "Comprehensive guide to understanding and trading market structure effectively.",
+                duration: "25:10",
+                category: "education",
+                videoId: "dQw4w9WgXcQ"
+            }
+        ];
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load indicators
+            loadIndicators('all');
+            
+            // Load videos
+            loadVideos();
+            
+            // Category buttons for indicators
+            const categoryButtons = document.querySelectorAll('#indicators .category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.getAttribute('data-category');
+                    loadIndicators(category);
+                });
+            });
+            
+            // Category buttons for news
+            const newsCategoryButtons = document.querySelectorAll('.news-tabs .category-btn');
+            newsCategoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    newsCategoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const source = this.getAttribute('data-source');
+                    fetchCryptoNews(source);
+                });
+            });
+            
+            // Navigation
+            const navLinks = document.querySelectorAll('nav a, .auth-buttons a, .footer-column a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        showPage(targetId);
+                    }
+                });
+            });
+            
+            // Modals
+            const modals = document.querySelectorAll('.modal, .video-modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                    this.closest('.video-modal').style.display = 'none';
+                });
+            });
+            
+            // Form submissions
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Login functionality would be implemented with backend API integration.');
+                this.closest('.modal').style.display = 'none';
+            });
+            
+            document.getElementById('signup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Signup functionality would be implemented with backend API integration.');
+                this.closest('.modal').style.display = 'none';
+            });
+            
+            document.getElementById('support-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Support request submitted. In a real implementation, this would be sent to a backend API.');
+                this.reset();
+            });
+            
+            // Chat widget
+            document.querySelector('.chat-widget').addEventListener('click', function() {
+                alert('Live chat support would open here. In a real implementation, this would connect to a live chat service.');
+            });
+            
+            // Fetch initial data
+            fetchMarketData();
+            fetchCryptoNews('cryptodaily');
+            fetchTradingSignals();
+            fetchMarketNews();
+            fetchEconomicCalendar();
+            loadTechnicalAnalysis();
+        });
+        
+        // Load indicators based on category
+        function loadIndicators(category) {
+            const indicatorsGrid = document.querySelector('.indicators-grid');
+            indicatorsGrid.innerHTML = '';
+            
+            const filteredIndicators = category === 'all' 
+                ? indicators 
+                : indicators.filter(indicator => 
+                    category === 'free' || category === 'premium' 
+                    ? indicator.type === category 
+                    : indicator.category.includes(category)
+                );
+            
+            filteredIndicators.forEach(indicator => {
+                const indicatorCard = document.createElement('div');
+                indicatorCard.className = 'indicator-card';
+                indicatorCard.innerHTML = `
+                    <div class="indicator-img">${indicator.imageText}</div>
+                    <div class="indicator-content">
+                        <h3>${indicator.name}</h3>
+                        <p>${indicator.description}</p>
+                        <div class="indicator-meta">
+                            <span class="indicator-price">${indicator.type === 'premium' ? 'Premium' : 'Free'}</span>
+                            <span class="${indicator.type === 'premium' ? 'premium-badge' : 'free-badge'}">${indicator.type === 'premium' ? 'PRO' : 'FREE'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                indicatorCard.addEventListener('click', function() {
+                    alert(`You selected: ${indicator.name}. In a real implementation, this would show more details or a purchase option.`);
+                });
+                
+                indicatorsGrid.appendChild(indicatorCard);
+            });
+            
+            if (filteredIndicators.length === 0) {
+                indicatorsGrid.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 40px;">No indicators found for this category.</p>';
+            }
+        }
+        
+        // Load videos
+        function loadVideos() {
+            const videosGrid = document.querySelector('.videos-grid');
+            videosGrid.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-thumb">
+                        <div class="video-play-btn"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="video-content">
+                        <h3>${video.title}</h3>
+                        <p>${video.description}</p>
+                        <div class="video-meta">
+                            <span>${video.duration}</span>
+                            <span>${video.category}</span>
+                        </div>
+                    </div>
+                `;
+                
+                videoCard.addEventListener('click', function() {
+                    openVideoModal(video);
+                });
+                
+                videosGrid.appendChild(videoCard);
+            });
+        }
+        
+        // Open video modal
+        function openVideoModal(video) {
+            const videoModal = document.getElementById('video-modal');
+            const videoTitle = document.getElementById('video-modal-title');
+            const videoPlayer = document.getElementById('video-player');
+            
+            videoTitle.textContent = video.title;
+            videoPlayer.src = `https://www.youtube.com/embed/${video.videoId}`;
+            videoModal.style.display = 'flex';
+        }
+        
+        // Load technical analysis
+        function loadTechnicalAnalysis() {
+            const technicalAnalysisContainer = document.getElementById('technical-analysis');
+            technicalAnalysisContainer.innerHTML = '';
+            
+            const analysisData = [
+                { pair: 'EUR/USD', signal: 'BUY', strength: 'High' },
+                { pair: 'GBP/USD', signal: 'SELL', strength: 'Medium' },
+                { pair: 'USD/JPY', signal: 'NEUTRAL', strength: 'Low' },
+                { pair: 'BTC/USD', signal: 'BUY', strength: 'High' },
+                { pair: 'ETH/USD', signal: 'BUY', strength: 'Medium' },
+                { pair: 'XAU/USD', signal: 'SELL', strength: 'Low' }
+            ];
+            
+            analysisData.forEach(item => {
+                const analysisItem = document.createElement('div');
+                analysisItem.className = 'analysis-item';
+                
+                const signalClass = item.signal === 'BUY' ? 'signal-buy' : 
+                                  item.signal === 'SELL' ? 'signal-sell' : 'signal-neutral';
+                
+                analysisItem.innerHTML = `
+                    <div class="analysis-pair">${item.pair}</div>
+                    <div class="analysis-signal ${signalClass}">${item.signal} (${item.strength})</div>
+                `;
+                
+                technicalAnalysisContainer.appendChild(analysisItem);
+            });
+        }
+        
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Hide home page sections
+            if (pageId !== 'home') {
+                document.querySelectorAll('#home > section').forEach(section => {
+                    section.style.display = 'none';
+                });
+            } else {
+                document.querySelectorAll('#home > section').forEach(section => {
+                    section.style.display = 'block';
+                });
+            }
+            
+            // Show modals if needed
+            if (pageId === 'login' || pageId === 'signup') {
+                document.getElementById(pageId).style.display = 'flex';
+                return;
+            }
+            
+            // Show requested page
+            if (pageId !== 'home') {
+                document.getElementById(pageId).style.display = 'block';
+                window.scrollTo(0, 0);
+            } else {
+                window.scrollTo(0, 0);
+            }
+            
+            // If showing specific pages, fetch data
+            if (pageId === 'crypto-news') {
+                fetchCryptoNews('cryptodaily');
+            } else if (pageId === 'trading-signals') {
+                fetchTradingSignals();
+            } else if (pageId === 'market-data') {
+                fetchMarketData();
+                fetchMarketNews();
+                fetchEconomicCalendar();
+                loadTechnicalAnalysis();
+            }
+        }
+        
+        // Fetch market data from multiple APIs
+        async function fetchMarketData() {
+            const tickersContainer = document.getElementById('market-tickers');
+            tickersContainer.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                // Fetch Forex rates
+                const forexResponse = await fetch('https://currency-conversion-and-exchange-rates.p.rapidapi.com/latest?base=USD', {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-host': 'currency-conversion-and-exchange-rates.p.rapidapi.com'
+                    }
+                });
+                
+                if (!forexResponse.ok) {
+                    throw new Error(`Forex API error: ${forexResponse.status}`);
+                }
+                
+                const forexData = await forexResponse.json();
+                
+                // Clear loading indicator
+                tickersContainer.innerHTML = '';
+                
+                // Display Forex rates
+                if (forexData.rates) {
+                    const currencies = ['EUR', 'GBP', 'JPY', 'CAD', 'AUD'];
+                    currencies.forEach(currency => {
+                        if (forexData.rates[currency]) {
+                            const rate = forexData.rates[currency];
+                            // Simulate price change for demo purposes
+                            const change = (Math.random() * 0.02 - 0.01).toFixed(4);
+                            const changePercent = ((change / rate) * 100).toFixed(2);
+                            
+                            const tickerItem = document.createElement('div');
+                            tickerItem.className = 'ticker-item';
+                            
+                            const changeClass = parseFloat(change) >= 0 ? 'positive' : 'negative';
+                            const changeIcon = parseFloat(change) >= 0 ? '▲' : '▼';
+                            
+                            tickerItem.innerHTML = `
+                                <div class="ticker-icon"><i class="fas fa-dollar-sign"></i></div>
+                                <div class="ticker-info">
+                                    <h4>USD/${currency}</h4>
+                                    <div class="ticker-price">${rate.toFixed(4)}</div>
+                                    <div class="ticker-change ${changeClass}">${changeIcon} ${Math.abs(changePercent)}%</div>
+                                </div>
+                            `;
+                            
+                            tickersContainer.appendChild(tickerItem);
+                        }
+                    });
+                }
+                
+                // Add cryptocurrency data (using simulated data)
+                const cryptoData = [
+                    { symbol: 'BTC', price: 43250.75, change: 2.35 },
+                    { symbol: 'ETH', price: 2380.40, change: 1.82 },
+                    { symbol: 'SOL', price: 112.60, change: 5.42 }
+                ];
+                
+                cryptoData.forEach(crypto => {
+                    const tickerItem = document.createElement('div');
+                    tickerItem.className = 'ticker-item';
+                    
+                    const changeClass = crypto.change >= 0 ? 'positive' : 'negative';
+                    const changeIcon = crypto.change >= 0 ? '▲' : '▼';
+                    
+                    tickerItem.innerHTML = `
+                        <div class="ticker-icon"><i class="fab fa-bitcoin"></i></div>
+                        <div class="ticker-info">
+                            <h4>${crypto.symbol}</h4>
+                            <div class="ticker-price">$${crypto.price.toLocaleString()}</div>
+                            <div class="ticker-change ${changeClass}">${changeIcon} ${Math.abs(crypto.change)}%</div>
+                        </div>
+                    `;
+                    
+                    tickersContainer.appendChild(tickerItem);
+                });
+                
+            } catch (error) {
+                console.error('Error fetching market data:', error);
+                tickersContainer.innerHTML = '<div class="error-message">Error loading market data. Showing demo data instead.</div>';
+                
+                // Fallback to demo data
+                displayDemoMarketData(tickersContainer);
+            }
+        }
+        
+        // Display demo market data as fallback
+        function displayDemoMarketData(container) {
+            container.innerHTML = '';
+            
+            const demoData = [
+                { symbol: 'EUR/USD', price: 1.0924, change: -0.0022, type: 'forex', icon: 'fas fa-euro-sign' },
+                { symbol: 'GBP/USD', price: 1.2746, change: 0.0038, type: 'forex', icon: 'fas fa-pound-sign' },
+                { symbol: 'USD/JPY', price: 149.25, change: -0.35, type: 'forex', icon: 'fas fa-yen-sign' },
+                { symbol: 'BTC', price: 43250.75, change: 2.35, type: 'crypto', icon: 'fab fa-bitcoin' },
+                { symbol: 'ETH', price: 2380.40, change: 1.82, type: 'crypto', icon: 'fab fa-ethereum' },
+                { symbol: 'GOLD', price: 1985.30, change: 0.45, type: 'commodity', icon: 'fas fa-gem' }
+            ];
+            
+            demoData.forEach(item => {
+                const tickerItem = document.createElement('div');
+                tickerItem.className = 'ticker-item';
+                
+                const changeClass = item.change >= 0 ? 'positive' : 'negative';
+                const changeIcon = item.change >= 0 ? '▲' : '▼';
+                
+                tickerItem.innerHTML = `
+                    <div class="ticker-icon"><i class="${item.icon}"></i></div>
+                    <div class="ticker-info">
+                        <h4>${item.symbol}</h4>
+                        <div class="ticker-price">${item.type === 'forex' ? item.price.toFixed(4) : '$' + item.price.toLocaleString()}</div>
+                        <div class="ticker-change ${changeClass}">${changeIcon} ${Math.abs(item.change)}%</div>
+                    </div>
+                `;
+                
+                container.appendChild(tickerItem);
+            });
+        }
+        
+        // Fetch crypto news from RapidAPI
+        async function fetchCryptoNews(source) {
+            const newsContainer = document.getElementById('crypto-news-container');
+            newsContainer.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                let url, host;
+                
+                if (source === 'cryptodaily') {
+                    url = 'https://cryptocurrency-news2.p.rapidapi.com/v1/cryptodaily';
+                    host = 'cryptocurrency-news2.p.rapidapi.com';
+                } else if (source === 'coindesk') {
+                    // Using a different endpoint for CoinDesk
+                    url = 'https://cryptocurrency-news2.p.rapidapi.com/v1/coindesk';
+                    host = 'cryptocurrency-news2.p.rapidapi.com';
+                }
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-host': host
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`News API error: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Clear loading indicator
+                newsContainer.innerHTML = '';
+                
+                // Check if data is in the expected format and display news articles
+                if (data && data.data && Array.isArray(data.data)) {
+                    data.data.slice(0, 6).forEach(article => {
+                        const newsCard = document.createElement('div');
+                        newsCard.className = 'news-card';
+                        
+                        // Format date
+                        const date = new Date(article.publishedAt);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                        
+                        newsCard.innerHTML = `
+                            <div class="news-content">
+                                <h3>${article.title || 'No title available'}</h3>
+                                <p>${article.description || 'No description available.'}</p>
+                                <div class="news-meta">
+                                    <span>${article.source || source}</span>
+                                    <span>${formattedDate}</span>
+                                </div>
+                                <a href="${article.url || '#'}" target="_blank" class="btn btn-outline" style="margin-top: 10px; display: inline-block;">Read More</a>
+                            </div>
+                        `;
+                        
+                        newsContainer.appendChild(newsCard);
+                    });
+                } else {
+                    throw new Error('Invalid data format from news API');
+                }
+            } catch (error) {
+                console.error('Error fetching crypto news:', error);
+                newsContainer.innerHTML = '<div class="error-message">Error loading news. Showing demo news instead.</div>';
+                
+                // Fallback to demo news
+                displayDemoNews(newsContainer, source);
+            }
+        }
+        
+        // Display demo news as fallback
+        function displayDemoNews(container, source) {
+            container.innerHTML = '';
+            
+            const demoNews = [
+                {
+                    title: 'Bitcoin Surges Past $43,000 Amid Institutional Interest',
+                    description: 'Major financial institutions continue to show growing interest in Bitcoin investments.',
+                    source: source,
+                    publishedAt: new Date().toISOString(),
+                    url: '#'
+                },
+                {
+                    title: 'Ethereum 2.0 Upgrade Shows Promising Results',
+                    description: 'The transition to proof-of-stake continues to demonstrate improved network efficiency.',
+                    source: source,
+                    publishedAt: new Date(Date.now() - 86400000).toISOString(),
+                    url: '#'
+                },
+                {
+                    title: 'Regulatory Clarity Expected in Key Markets',
+                    description: 'Several countries are moving towards clearer cryptocurrency regulations.',
+                    source: source,
+                    publishedAt: new Date(Date.now() - 172800000).toISOString(),
+                    url: '#'
+                },
+                {
+                    title: 'DeFi Ecosystem Continues Exponential Growth',
+                    description: 'Decentralized finance protocols see record-breaking total value locked.',
+                    source: source,
+                    publishedAt: new Date(Date.now() - 259200000).toISOString(),
+                    url: '#'
+                },
+                {
+                    title: 'NFT Market Shows Signs of Maturation',
+                    description: 'After initial hype, NFT market stabilizes with more sustainable growth patterns.',
+                    source: source,
+                    publishedAt: new Date(Date.now() - 345600000).toISOString(),
+                    url: '#'
+                },
+                {
+                    title: 'Central Bank Digital Currencies Gain Traction',
+                    description: 'More countries advance their CBDC projects amid growing digital currency adoption.',
+                    source: source,
+                    publishedAt: new Date(Date.now() - 432000000).toISOString(),
+                    url: '#'
+                }
+            ];
+            
+            demoNews.forEach(article => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                const date = new Date(article.publishedAt);
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                
+                newsCard.innerHTML = `
+                    <div class="news-content">
+                        <h3>${article.title}</h3>
+                        <p>${article.description}</p>
+                        <div class="news-meta">
+                            <span>${article.source}</span>
+                            <span>${formattedDate}</span>
+                        </div>
+                        <a href="${article.url}" target="_blank" class="btn btn-outline" style="margin-top: 10px; display: inline-block;">Read More</a>
+                    </div>
+                `;
+                
+                container.appendChild(newsCard);
+            });
+        }
+        
+        // Fetch trading signals
+        async function fetchTradingSignals() {
+            const signalsContainer = document.getElementById('signals-container');
+            signalsContainer.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                // Simulated trading signals (in a real implementation, this would come from an API)
+                const signals = [
+                    {
+                        symbol: 'EUR/USD',
+                        type: 'BUY',
+                        entry: 1.0850,
+                        stopLoss: 1.0800,
+                        takeProfit: 1.0950,
+                        strength: 'high',
+                        timeframe: '1H',
+                        description: 'Bullish trend continuation expected after retest of support'
+                    },
+                    {
+                        symbol: 'BTC/USD',
+                        type: 'SELL',
+                        entry: 37500,
+                        stopLoss: 38500,
+                        takeProfit: 36000,
+                        strength: 'medium',
+                        timeframe: '4H',
+                        description: 'Resistance level holding, expecting pullback'
+                    },
+                    {
+                        symbol: 'GBP/USD',
+                        type: 'BUY',
+                        entry: 1.2700,
+                        stopLoss: 1.2650,
+                        takeProfit: 1.2850,
+                        strength: 'low',
+                        timeframe: 'Daily',
+                        description: 'Potential reversal pattern forming at key support'
+                    },
+                    {
+                        symbol: 'XAU/USD',
+                        type: 'BUY',
+                        entry: 1980,
+                        stopLoss: 1960,
+                        takeProfit: 2020,
+                        strength: 'high',
+                        timeframe: '4H',
+                        description: 'Gold breaking out of consolidation pattern'
+                    },
+                    {
+                        symbol: 'USD/JPY',
+                        type: 'SELL',
+                        entry: 149.50,
+                        stopLoss: 150.20,
+                        takeProfit: 148.00,
+                        strength: 'medium',
+                        timeframe: '1H',
+                        description: 'Bearish divergence on RSI suggesting reversal'
+                    },
+                    {
+                        symbol: 'ETH/USD',
+                        type: 'BUY',
+                        entry: 2050,
+                        stopLoss: 2000,
+                        takeProfit: 2200,
+                        strength: 'high',
+                        timeframe: 'Daily',
+                        description: 'Ethereum showing strength against Bitcoin'
+                    }
+                ];
+                
+                // Clear loading indicator
+                signalsContainer.innerHTML = '';
+                
+                // Display trading signals
+                signals.forEach(signal => {
+                    const signalCard = document.createElement('div');
+                    signalCard.className = 'signal-card';
+                    
+                    const strengthClass = `strength-${signal.strength}`;
+                    
+                    signalCard.innerHTML = `
+                        <div class="signal-header" style="background: ${signal.type === 'BUY' ? 'linear-gradient(45deg, #10b981, #34d399)' : 'linear-gradient(45deg, #ef4444, #f87171)'}">
+                            <h3>${signal.symbol}</h3>
+                            <span class="signal-strength ${strengthClass}">${signal.strength.toUpperCase()}</span>
+                        </div>
+                        <div class="signal-content">
+                            <h3>${signal.type} Signal - ${signal.timeframe}</h3>
+                            <p>${signal.description}</p>
+                            <div class="signal-meta">
+                                <div>
+                                    <strong>Entry:</strong> ${signal.entry}<br>
+                                    <strong>Stop Loss:</strong> ${signal.stopLoss}
+                                </div>
+                                <div>
+                                    <strong>Take Profit:</strong> ${signal.takeProfit}<br>
+                                    <strong>Risk/Reward:</strong> 1:2
+                                </div>
+                            </div>
+                            <div class="signal-actions">
+                                <button class="btn btn-primary">Copy Trade</button>
+                                <button class="btn btn-outline">Add Alert</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    signalsContainer.appendChild(signalCard);
+                });
+                
+            } catch (error) {
+                console.error('Error fetching trading signals:', error);
+                signalsContainer.innerHTML = '<div class="error-message">Error loading trading signals. Please try again later.</div>';
+            }
+        }
+        
+        // Fetch market news
+        async function fetchMarketNews() {
+            const newsContainer = document.getElementById('market-news');
+            newsContainer.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                // Using a different API for market news
+                const response = await fetch('https://cryptocurrency-news2.p.rapidapi.com/v1/cryptodaily', {
+                    method: 'GET',
+                    headers: {
+                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-host': 'cryptocurrency-news2.p.rapidapi.com'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Market news API error: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Clear loading indicator
+                newsContainer.innerHTML = '';
+                
+                if (data && data.data && Array.isArray(data.data)) {
+                    const newsList = document.createElement('ul');
+                    newsList.className = 'news-list';
+                    
+                    data.data.slice(0, 5).forEach(article => {
+                        const listItem = document.createElement('li');
+                        
+                        // Format date
+                        const date = new Date(article.publishedAt);
+                        const formattedDate = date.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                        
+                        listItem.innerHTML = `
+                            <a href="${article.url || '#'}" target="_blank">
+                                <strong>${article.title || 'No title'}</strong><br>
+                                <small>${article.source || 'Unknown'} - ${formattedDate}</small>
+                            </a>
+                        `;
+                        
+                        newsList.appendChild(listItem);
+                    });
+                    
+                    newsContainer.appendChild(newsList);
+                } else {
+                    throw new Error('Invalid data format from market news API');
+                }
+            } catch (error) {
+                console.error('Error fetching market news:', error);
+                newsContainer.innerHTML = '<div class="error-message">Error loading market news. Showing demo news instead.</div>';
+                
+                // Fallback to demo market news
+                displayDemoMarketNews(newsContainer);
+            }
+        }
+        
+        // Display demo market news as fallback
+        function displayDemoMarketNews(container) {
+            container.innerHTML = '';
+            
+            const demoNews = [
+                { title: 'Fed Signals Potential Rate Cuts in 2024', source: 'Financial Times', date: 'Today' },
+                { title: 'Tech Stocks Rally Amid AI Optimism', source: 'Bloomberg', date: 'Today' },
+                { title: 'Oil Prices Stabilize After OPEC+ Decision', source: 'Reuters', date: 'Yesterday' },
+                { title: 'Global Markets Respond to Economic Data', source: 'WSJ', date: '2 days ago' },
+                { title: 'Cryptocurrency Regulations Discussed at G20', source: 'CNBC', date: '3 days ago' }
+            ];
+            
+            const newsList = document.createElement('ul');
+            newsList.className = 'news-list';
+            
+            demoNews.forEach(article => {
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <a href="#" target="_blank">
+                        <strong>${article.title}</strong><br>
+                        <small>${article.source} - ${article.date}</small>
+                    </a>
+                `;
+                newsList.appendChild(listItem);
+            });
+            
+            container.appendChild(newsList);
+        }
+        
+        // Fetch economic calendar
+        async function fetchEconomicCalendar() {
+            const calendarContainer = document.getElementById('economic-calendar');
+            calendarContainer.innerHTML = '<div class="loader"></div>';
+            
+            try {
+                // Simulated economic calendar data (in a real implementation, this would come from an API)
+                const events = [
+                    { country: 'US', event: 'Federal Funds Rate', date: 'Today', time: '14:00 EST', impact: 'High' },
+                    { country: 'EU', event: 'CPI (YoY)', date: 'Tomorrow', time: '05:00 EST', impact: 'Medium' },
+                    { country: 'UK', event: 'GDP (QoQ)', date: 'Tomorrow', time: '02:00 EST', impact: 'High' },
+                    { country: 'JP', event: 'BoJ Interest Rate Decision', date: 'In 2 days', time: '23:50 EST', impact: 'High' },
+                    { country: 'CA', event: 'Employment Change', date: 'In 3 days', time: '08:30 EST', impact: 'Medium' }
+                ];
+                
+                // Clear loading indicator
+                calendarContainer.innerHTML = '';
+                
+                const calendarList = document.createElement('ul');
+                calendarList.className = 'news-list';
+                
+                events.forEach(event => {
+                    const listItem = document.createElement('li');
+                    
+                    listItem.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${event.country} - ${event.event}</strong><br>
+                                <small>${event.date} at ${event.time}</small>
+                            </div>
+                            <span class="signal-strength strength-${event.impact.toLowerCase()}" style="font-size: 12px;">${event.impact}</span>
+                        </div>
+                    `;
+                    
+                    calendarList.appendChild(listItem);
+                });
+                
+                calendarContainer.appendChild(calendarList);
+                
+            } catch (error) {
+                console.error('Error fetching economic calendar:', error);
+                calendarContainer.innerHTML = '<div class="error-message">Error loading economic calendar. Please try again later.</div>';
+            }
+        }
+    </script>
+</body>
+</html>
