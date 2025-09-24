@@ -144,12 +144,57 @@
             background: rgba(245, 158, 11, 0.1);
         }
         
+        /* Ad Containers */
+        .ad-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .ad-label {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            z-index: 10;
+        }
+        
+        .ad-banner {
+            width: 100%;
+            max-width: 728px;
+            height: 90px;
+            margin: 20px auto;
+        }
+        
+        .ad-sidebar {
+            width: 160px;
+            height: 600px;
+            margin: 20px 0;
+        }
+        
+        .ad-square {
+            width: 300px;
+            height: 250px;
+            margin: 20px auto;
+        }
+        
         /* Hero Section */
         .hero {
             background: linear-gradient(to right, #1e40af, #2563eb);
             color: white;
             padding: 80px 0;
             text-align: center;
+            position: relative;
         }
         
         .hero h1 {
@@ -746,6 +791,14 @@
             .market-tickers {
                 flex-direction: column;
             }
+            
+            .ad-sidebar {
+                display: none;
+            }
+            
+            .ad-banner {
+                height: 100px;
+            }
         }
         
         /* Page specific styles */
@@ -1013,9 +1066,66 @@
             border-radius: 8px;
             margin: 10px 0;
         }
+        
+        /* Floating Ad */
+        .floating-ad {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 160px;
+            height: 600px;
+            z-index: 98;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .close-ad {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        @media (max-width: 1024px) {
+            .floating-ad {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Floating Sidebar Ad -->
+    <div class="floating-ad">
+        <button class="close-ad">&times;</button>
+        <div class="ad-container ad-sidebar">
+            <div class="ad-label">Ad</div>
+            <!-- Adsterra Ad ID 27616073 -->
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : 'd10e020a3209402bd5fb809e3e5be7ce',
+                    'format' : 'iframe',
+                    'height' : 600,
+                    'width' : 160,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.revenuecpmgate.com/tqqxke3fh?key=d10e020a3209402bd5fb809e3e5be7ce"></script>
+        </div>
+    </div>
+
     <!-- Header -->
     <header>
         <div class="container">
@@ -1058,9 +1168,25 @@
 
     <!-- Home Page -->
     <section id="home">
-        <!-- Hero Section -->
+        <!-- Hero Section with Top Banner Ad -->
         <div class="hero">
             <div class="container">
+                <!-- Top Banner Ad -->
+                <div class="ad-container ad-banner">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27604332 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '5f062287c1870f286e2b798502aa6347',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
+                </div>
+                
                 <h1>Advanced Forex & Crypto Trading Indicators</h1>
                 <p>Professional trading tools and indicators to maximize your profits in Forex and Cryptocurrency markets</p>
                 <div class="hero-buttons">
@@ -1078,6 +1204,22 @@
                     <p>Access our collection of free and premium indicators designed for various trading instruments</p>
                 </div>
                 
+                <!-- Square Ad between title and categories -->
+                <div class="ad-container ad-square">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27451948 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '0bb5d61d0b6ad558d6de86d5735ac64d',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d"></script>
+                </div>
+                
                 <div class="categories">
                     <button class="category-btn active" data-category="all">All Indicators</button>
                     <button class="category-btn" data-category="forex">Forex</button>
@@ -1088,6 +1230,22 @@
                 
                 <div class="indicators-grid">
                     <!-- Indicators will be loaded here by JavaScript -->
+                </div>
+                
+                <!-- Banner Ad after indicators -->
+                <div class="ad-container ad-banner">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27604332 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '5f062287c1870f286e2b798502aa6347',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
                 </div>
             </div>
         </section>
@@ -1103,6 +1261,22 @@
                 <div class="videos-grid">
                     <!-- Videos will be loaded here by JavaScript -->
                 </div>
+                
+                <!-- Square Ad after videos -->
+                <div class="ad-container ad-square">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27451948 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '0bb5d61d0b6ad558d6de86d5735ac64d',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d"></script>
+                </div>
             </div>
         </section>
 
@@ -1116,6 +1290,22 @@
                 
                 <div id="market-tickers" class="market-tickers">
                     <div class="loader"></div>
+                </div>
+                
+                <!-- Banner Ad before widgets -->
+                <div class="ad-container ad-banner">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27604332 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '5f062287c1870f286e2b798502aa6347',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
                 </div>
                 
                 <div class="market-widgets">
@@ -1156,6 +1346,22 @@
                     <button class="category-btn" data-source="coindesk">CoinDesk</button>
                 </div>
                 
+                <!-- Square Ad before news grid -->
+                <div class="ad-container ad-square">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27451948 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '0bb5d61d0b6ad558d6de86d5735ac64d',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d"></script>
+                </div>
+                
                 <div id="crypto-news-container" class="news-grid">
                     <div class="loader"></div>
                 </div>
@@ -1173,6 +1379,22 @@
                 <div id="signals-container" class="signals-grid">
                     <div class="loader"></div>
                 </div>
+                
+                <!-- Banner Ad after signals -->
+                <div class="ad-container ad-banner">
+                    <div class="ad-label">Ad</div>
+                    <!-- Adsterra Ad ID 27604332 -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '5f062287c1870f286e2b798502aa6347',
+                            'format' : 'iframe',
+                            'height' : 90,
+                            'width' : 728,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
+                </div>
             </div>
         </section>
     </section>
@@ -1185,6 +1407,22 @@
             <div class="page-header">
                 <h1>Broker Promotions</h1>
                 <p>Exclusive offers and promotions from our trusted broker partners</p>
+            </div>
+            
+            <!-- Square Ad on promotion page -->
+            <div class="ad-container ad-square">
+                <div class="ad-label">Ad</div>
+                <!-- Adsterra Ad ID 27451948 -->
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '0bb5d61d0b6ad558d6de86d5735ac64d',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d"></script>
             </div>
             
             <div class="pricing-plans">
@@ -1233,6 +1471,22 @@
             <div class="page-header">
                 <h1>Copy Trading</h1>
                 <p>Automatically copy trades from our expert traders</p>
+            </div>
+            
+            <!-- Banner Ad on copy trading page -->
+            <div class="ad-container ad-banner">
+                <div class="ad-label">Ad</div>
+                <!-- Adsterra Ad ID 27604332 -->
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '5f062287c1870f286e2b798502aa6347',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
             </div>
             
             <div class="indicators-grid">
@@ -1316,6 +1570,22 @@
                     <p>Can't find what you're looking for? Submit a support ticket.</p>
                     <a href="#" class="btn btn-outline" style="margin-top: 15px;">Submit Ticket</a>
                 </div>
+            </div>
+            
+            <!-- Square Ad on support page -->
+            <div class="ad-container ad-square">
+                <div class="ad-label">Ad</div>
+                <!-- Adsterra Ad ID 27451948 -->
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '0bb5d61d0b6ad558d6de86d5735ac64d',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d"></script>
             </div>
             
             <div style="background: var(--light); padding: 30px; border-radius: 12px; margin-top: 40px;">
@@ -1427,6 +1697,22 @@
     <!-- Footer -->
     <footer>
         <div class="container">
+            <!-- Banner Ad in footer -->
+            <div class="ad-container ad-banner">
+                <div class="ad-label">Ad</div>
+                <!-- Adsterra Ad ID 27604332 -->
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '5f062287c1870f286e2b798502aa6347',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347"></script>
+            </div>
+            
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>ForexMaster Pro</h3>
@@ -1478,9 +1764,28 @@
     </div>
 
     <script>
-        // API Keys
-        const RAPIDAPI_KEY = 'da36c7f5d3msh93a5ba9029b18ddp188065jsn8f952be8cedf';
-        
+        // Adsterra Ad IDs
+        const ADSTERRA_ADS = {
+            BANNER: {
+                key: '5f062287c1870f286e2b798502aa6347',
+                src: '//www.revenuecpmgate.com/sf9cd4ewv8?key=5f062287c1870f286e2b798502aa6347',
+                width: 728,
+                height: 90
+            },
+            SIDEBAR: {
+                key: 'd10e020a3209402bd5fb809e3e5be7ce',
+                src: '//www.revenuecpmgate.com/tqqxke3fh?key=d10e020a3209402bd5fb809e3e5be7ce',
+                width: 160,
+                height: 600
+            },
+            SQUARE: {
+                key: '0bb5d61d0b6ad558d6de86d5735ac64d',
+                src: '//www.revenuecpmgate.com/t9fj1j5k?key=0bb5d61d0b6ad558d6de86d5735ac64d',
+                width: 300,
+                height: 250
+            }
+        };
+
         // Indicator data
         const indicators = [
             {
@@ -1541,7 +1846,7 @@
                 description: "Step-by-step guide to installing our trading indicators on popular platforms like MT4, MT5, and TradingView.",
                 duration: "12:35",
                 category: "tutorial",
-                videoId: "dQw4w9WgXcQ" // Example YouTube ID
+                videoId: "dQw4w9WgXcQ"
             },
             {
                 id: 2,
@@ -1592,6 +1897,11 @@
             
             // Load videos
             loadVideos();
+            
+            // Close floating ad functionality
+            document.querySelector('.close-ad').addEventListener('click', function() {
+                document.querySelector('.floating-ad').style.display = 'none';
+            });
             
             // Category buttons for indicators
             const categoryButtons = document.querySelectorAll('#indicators .category-btn');
@@ -1845,7 +2155,7 @@
                 const forexResponse = await fetch('https://currency-conversion-and-exchange-rates.p.rapidapi.com/latest?base=USD', {
                     method: 'GET',
                     headers: {
-                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-key': 'da36c7f5d3msh93a5ba9029b18ddp188065jsn8f952be8cedf',
                         'x-rapidapi-host': 'currency-conversion-and-exchange-rates.p.rapidapi.com'
                     }
                 });
@@ -1969,7 +2279,6 @@
                     url = 'https://cryptocurrency-news2.p.rapidapi.com/v1/cryptodaily';
                     host = 'cryptocurrency-news2.p.rapidapi.com';
                 } else if (source === 'coindesk') {
-                    // Using a different endpoint for CoinDesk
                     url = 'https://cryptocurrency-news2.p.rapidapi.com/v1/coindesk';
                     host = 'cryptocurrency-news2.p.rapidapi.com';
                 }
@@ -1977,7 +2286,7 @@
                 const response = await fetch(url, {
                     method: 'GET',
                     headers: {
-                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-key': 'da36c7f5d3msh93a5ba9029b18ddp188065jsn8f952be8cedf',
                         'x-rapidapi-host': host
                     }
                 });
@@ -2113,7 +2422,7 @@
             signalsContainer.innerHTML = '<div class="loader"></div>';
             
             try {
-                // Simulated trading signals (in a real implementation, this would come from an API)
+                // Simulated trading signals
                 const signals = [
                     {
                         symbol: 'EUR/USD',
@@ -2227,11 +2536,10 @@
             newsContainer.innerHTML = '<div class="loader"></div>';
             
             try {
-                // Using a different API for market news
                 const response = await fetch('https://cryptocurrency-news2.p.rapidapi.com/v1/cryptodaily', {
                     method: 'GET',
                     headers: {
-                        'x-rapidapi-key': RAPIDAPI_KEY,
+                        'x-rapidapi-key': 'da36c7f5d3msh93a5ba9029b18ddp188065jsn8f952be8cedf',
                         'x-rapidapi-host': 'cryptocurrency-news2.p.rapidapi.com'
                     }
                 });
@@ -2318,7 +2626,7 @@
             calendarContainer.innerHTML = '<div class="loader"></div>';
             
             try {
-                // Simulated economic calendar data (in a real implementation, this would come from an API)
+                // Simulated economic calendar data
                 const events = [
                     { country: 'US', event: 'Federal Funds Rate', date: 'Today', time: '14:00 EST', impact: 'High' },
                     { country: 'EU', event: 'CPI (YoY)', date: 'Tomorrow', time: '05:00 EST', impact: 'Medium' },
